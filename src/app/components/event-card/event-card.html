@@ -1,0 +1,31 @@
+<article class="card" [class]="'card cat-' + event().category.toLowerCase()">
+  <div class="thumb-wrap">
+    <img class="thumb" [src]="event().imageUrl" [alt]="event().title" />
+    <span class="badge">{{ event().category | uppercase }}</span>
+  </div>
+  <div class="body">
+    <h2 class="title">{{ event().title }}</h2>
+    <p class="meta">📅 {{ event().date | date:'dd MMM yyyy' }}</p>
+    <p class="meta">📍 {{ event().place }}</p>
+    <p class="price">
+      @if (event().price === 0) {
+        <span class="free">FREE</span>
+      } @else {
+        {{ event().price | currency:'EUR':'symbol':'1.2-2' }}
+      }
+    </p>
+
+    <div class="actions">
+      <button
+        type="button"
+        class="fav"
+        [class.active]="isFavorite()"
+        (click)="onFavoriteClick()">
+        @if (isFavorite()) { ⭐ Remove favorite } @else { ☆ Add to favorites }
+      </button>
+      <a class="details-link" [routerLink]="['/events', event().id]">
+        View details <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</article>

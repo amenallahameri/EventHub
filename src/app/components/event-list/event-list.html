@@ -1,0 +1,50 @@
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Student Association • 2026–2027</p>
+    <h1>Discover your next <span class="grad-text">event</span>.</h1>
+    <p class="lead">
+      Workshops, talks, meetups and competitions — filter, explore and save
+      the ones you love.
+    </p>
+  </div>
+  <div class="hero-stats glass">
+    <div class="stat">
+      <span class="stat-num">{{ events().length }}</span>
+      <span class="stat-label">Events</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">{{ categories.length - 1 }}</span>
+      <span class="stat-label">Categories</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">{{ favoriteCount() }}</span>
+      <span class="stat-label">Favorites</span>
+    </div>
+  </div>
+</section>
+
+<section class="toolbar">
+  <div class="filter-row">
+    <label for="cat">Filter</label>
+    <select id="cat" [value]="selectedCategory()"
+            (change)="onCategoryChange($any($event.target).value)">
+      @for (c of categories; track c) {
+        <option [value]="c">{{ c }}</option>
+      }
+    </select>
+  </div>
+  <p class="favorites-count glass">
+    ⭐ <strong>{{ favoriteCount() }}</strong> favorites
+  </p>
+</section>
+
+<section class="grid">
+  @for (event of filteredEvents(); track event.id) {
+    <app-event-card
+      [event]="event"
+      [isFavorite]="isFavorite(event.id)"
+      (favoriteToggle)="toggleFavorite($event)" />
+  } @empty {
+    <p class="empty">No events available</p>
+  }
+</section>

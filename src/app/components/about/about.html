@@ -1,0 +1,101 @@
+<section class="about">
+  <header class="about-hero">
+    <span class="eyebrow">Case Study · Angular 21</span>
+    <h1>About <span class="grad-text">EventHub</span></h1>
+    <p class="lead">
+      A small, client-side application that helps a student association present
+      its activities — workshops, talks, meetups, competitions and sports —
+      and lets visitors filter, explore and save the ones they love.
+    </p>
+  </header>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num">21</span>
+      <span class="stat-label">Angular version</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">6</span>
+      <span class="stat-label">Standalone components</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">4</span>
+      <span class="stat-label">Routes</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">1</span>
+      <span class="stat-label">Lazy-loaded page</span>
+    </div>
+  </div>
+
+  <div class="cards">
+    <article class="card">
+      <div class="card-icon">🎯</div>
+      <h2>Purpose</h2>
+      <p>
+        EventHub gives members a fast way to discover what the association is
+        organizing. Events are filtered by category, opened in a dedicated
+        details view, and can be added to a personal favorites list.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">🧩</div>
+      <h2>Architecture</h2>
+      <p>
+        The app uses a standalone Angular 21 architecture with six focused
+        components: <strong>Header</strong>, <strong>EventList</strong>,
+        <strong>EventCard</strong>, <strong>EventDetails</strong>,
+        <strong>About</strong> and <strong>NotFound</strong>.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">⚡</div>
+      <h2>Signals & state</h2>
+      <p>
+        State is managed with Angular signals: the events list, the favorites
+        list, the favorite counter (computed) and the selected category are all
+        signals, updated with <code>set()</code> and <code>update()</code>.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">🧭</div>
+      <h2>Routing</h2>
+      <p>
+        Routes are configured with <code>provideRouter()</code>:
+        <code>/events</code>, <code>/events/:id</code>, <code>/about</code> and
+        a wildcard <code>**</code> for unknown URLs. The empty URL redirects to
+        <code>/events</code>.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">🚀</div>
+      <h2>Lazy loading</h2>
+      <p>
+        This About page is loaded lazily with <code>loadComponent()</code>. Its
+        JavaScript chunk is only downloaded the first time the user navigates
+        to <code>/about</code>.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">📦</div>
+      <h2>Data</h2>
+      <p>
+        All events are defined statically in TypeScript — no API, no database.
+        Each event has an id, title, category, date, place, price, image and
+        description.
+      </p>
+    </article>
+  </div>
+
+  <footer class="about-footer">
+    <p>
+      Built as an individual case study for the Angular 21 mini-project.
+      Source code and screenshots are available in the project repository.
+    </p>
+  </footer>
+</section>

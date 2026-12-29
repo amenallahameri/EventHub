@@ -1,0 +1,30 @@
+.about {
+  position: relative;
+  max-width: 780px; margin: 0 auto;
+  padding: 2.25rem;
+  border-radius: var(--r-lg);
+  background: var(--card-solid);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-3);
+  overflow: hidden;
+}
+.about::before {
+  content: "";
+  position: absolute; inset: 0 0 auto 0;
+  height: 6px;
+  background: var(--g-brand);
+}
+.about h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  letter-spacing: -.02em;
+}
+.about p { line-height: 1.75; color: #334155; }
+.about code {
+  background: rgba(91,108,255,.08);
+  border: 1px solid rgba(91,108,255,.2);
+  padding: .12rem .45rem;
+  border-radius: 6px;
+  font-size: .88em;
+  color: #3f4ede;
+}

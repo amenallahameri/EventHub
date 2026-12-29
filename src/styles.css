@@ -1,1 +1,105 @@
-/* You can add global styles to this file, and also import other style files */
+/* ====== EventHub Aurora Theme ====== */
+:root {
+  /* Core palette */
+  --ink: #0a0f1f;
+  --ink-2: #111a33;
+  --paper: #f6f7fb;
+  --card: rgba(255, 255, 255, .72);
+  --card-solid: #ffffff;
+  --line: rgba(15, 23, 42, .08);
+  --muted: #5b6478;
+  --text: #0b1220;
+
+  /* Brand spectrum */
+  --indigo: #5b6cff;
+  --violet: #8b5cf6;
+  --magenta: #d946ef;
+  --cyan: #06b6d4;
+  --amber: #f59e0b;
+  --emerald: #10b981;
+  --rose: #f43f5e;
+
+  /* Gradients */
+  --g-brand: linear-gradient(135deg, #5b6cff 0%, #8b5cf6 45%, #d946ef 100%);
+  --g-cool:  linear-gradient(135deg, #06b6d4 0%, #5b6cff 100%);
+  --g-warm:  linear-gradient(135deg, #f59e0b 0%, #f43f5e 100%);
+  --g-sport: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+  --g-talk:  linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
+  --g-work:  linear-gradient(135deg, #5b6cff 0%, #06b6d4 100%);
+  --g-meet:  linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+  --g-comp:  linear-gradient(135deg, #f43f5e 0%, #d946ef 100%);
+
+  /* Radii / shadows */
+  --r-lg: 22px;
+  --r-md: 14px;
+  --r-sm: 10px;
+  --shadow-1: 0 1px 2px rgba(10, 15, 31, .06);
+  --shadow-2: 0 10px 30px rgba(10, 15, 31, .12);
+  --shadow-3: 0 24px 60px rgba(10, 15, 31, .22);
+  --ring: 0 0 0 3px rgba(91, 108, 255, .35);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  background: var(--paper);
+  /* Aurora mesh */
+  background-image:
+    radial-gradient(900px 600px at -10% -10%, rgba(91,108,255,.28), transparent 60%),
+    radial-gradient(800px 500px at 110% -5%, rgba(217,70,239,.22), transparent 55%),
+    radial-gradient(700px 500px at 50% 115%, rgba(6,182,212,.18), transparent 60%),
+    radial-gradient(600px 400px at 100% 100%, rgba(245,158,11,.14), transparent 60%);
+  background-attachment: fixed;
+}
+
+a { color: inherit; }
+button, select, input { font: inherit; }
+:focus-visible { outline: none; box-shadow: var(--ring); border-radius: 10px; }
+
+/* Reusable glass surface */
+.glass {
+  background: var(--card);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.6);
+  box-shadow: var(--shadow-2);
+}
+
+/* Animated gradient text */
+.grad-text {
+  background: var(--g-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% 200%;
+  animation: gradShift 8s ease infinite;
+}
+@keyframes gradShift {
+  0%,100% { background-position: 0% 50%; }
+  50%     { background-position: 100% 50%; }
+}
+
+/* Card entrance */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+app-event-card { display: block; animation: rise .45s cubic-bezier(.2,.7,.3,1) both; }
+app-event-card:nth-child(1){animation-delay:.02s}
+app-event-card:nth-child(2){animation-delay:.06s}
+app-event-card:nth-child(3){animation-delay:.10s}
+app-event-card:nth-child(4){animation-delay:.14s}
+app-event-card:nth-child(5){animation-delay:.18s}
+app-event-card:nth-child(6){animation-delay:.22s}
+app-event-card:nth-child(7){animation-delay:.26s}
+app-event-card:nth-child(8){animation-delay:.30s}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
